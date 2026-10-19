@@ -1,0 +1,51 @@
+/* Lógico_1: */
+
+CREATE TABLE Playlist (
+    id INTEGER PRIMARY KEY,
+    name VARCHAR NOT NULL,
+    num_folowers INTEGER NOT NULL
+);
+
+CREATE TABLE Track (
+    id VARCHAR PRIMARY KEY,
+    name VARCHAR NOT NULL,
+    duration INTEGER NOT NULL,
+    fk_Artist_id VARCHAR NOT NULL,
+    fk_Album_id VARCHAR NOT NULL
+);
+
+CREATE TABLE Artist (
+    id VARCHAR PRIMARY KEY,
+    name VARCHAR NOT NULL
+);
+
+CREATE TABLE Album (
+    id VARCHAR PRIMARY KEY,
+    nome VARCHAR NOT NULL
+);
+
+CREATE TABLE Contains (
+    fk_Track_id VARCHAR,
+    fk_Playlist_id INTEGER NOT NULL,
+    position INTEGER NOT NULL PRIMARY KEY(fk_Track_id, fk_Playlist_id, position 
+);
+ 
+ALTER TABLE Track ADD CONSTRAINT FK_Track_2
+    FOREIGN KEY (fk_Artist_id)
+    REFERENCES Artist (id)
+    ON DELETE RESTRICT;
+ 
+ALTER TABLE Track ADD CONSTRAINT FK_Track_3
+    FOREIGN KEY (fk_Album_id)
+    REFERENCES Album (id)
+    ON DELETE RESTRICT;
+ 
+ALTER TABLE Contains ADD CONSTRAINT FK_Contains_1
+    FOREIGN KEY (fk_Track_id)
+    REFERENCES Track (id)
+    ON DELETE RESTRICT;
+ 
+ALTER TABLE Contains ADD CONSTRAINT FK_Contains_2
+    FOREIGN KEY (fk_Playlist_id)
+    REFERENCES Playlist (id)
+    ON DELETE RESTRICT;
