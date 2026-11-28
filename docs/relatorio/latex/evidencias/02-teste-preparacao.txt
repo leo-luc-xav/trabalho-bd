@@ -1,0 +1,35 @@
+Início: 2026-11-01T18:14:52-03:00
+$ python3 scripts/testes/testar_preparacao.py
+PASS  preparação executa sem erro
+PASS  artist.csv: 9754 registros
+PASS  album.csv: 19261 registros
+PASS  playlist.csv: 1000 registros
+PASS  track.csv: 34443 registros
+PASS  contains.csv: 67503 registros
+PASS  artist.csv: chave ('id',) sem repetição
+PASS  album.csv: chave ('id',) sem repetição
+PASS  playlist.csv: chave ('id',) sem repetição
+PASS  track.csv: chave ('id',) sem repetição
+PASS  contains.csv: chave ('playlist_id', 'position') sem repetição
+PASS  track.artist_id existe em artist
+PASS  track.album_id existe em album
+PASS  contains.playlist_id existe em playlist
+PASS  contains.track_id existe em track
+PASS  toda linha do dataset está em contains com a mesma faixa
+PASS  nomes e durações das faixas iguais à fonte
+PASS  collaborative, num_edits e modified_at iguais à fonte
+PASS  751 faixas repetidas na mesma playlist preservadas
+PASS  segunda execução gera arquivos idênticos
+PASS  aceita o recorte de controle
+PASS  rejeita faixa com nome diferente
+PASS  rejeita posição repetida na playlist
+PASS  rejeita campo obrigatório vazio
+PASS  rejeita duração negativa
+PASS  rejeita collaborative fora de true/false
+PASS  rejeita modified_at fora da meia-noite UTC
+PASS  rejeita num_tracks diferente das ocorrências
+
+RESULTADO: todos os testes passaram
+
+Fim: 2026-11-01T18:14:55-03:00
+Código de saída: 0

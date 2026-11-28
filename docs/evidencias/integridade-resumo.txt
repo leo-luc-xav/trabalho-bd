@@ -1,0 +1,62 @@
+Grupo 9 — Parte 2 — revisão da chave de Contains
+Data: 2026-11-01T18:18:34-03:00
+PK física: (track_id, playlist_id, position).
+UNIQUE físico: (playlist_id, position).
+PNG lógico: imagem fornecida pelo grupo, preservada byte a byte.
+
+AMBIENTE
+{
+  "mysql": "8.0.46-0ubuntu0.24.04.4",
+  "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+  "python": "3.12.3",
+  "pymysql": "1.2.3"
+}
+
+RESULTADOS DOS TESTES
+01-teste-criacao.txt: 26 verificações aprovadas; código de saída 0.
+02-teste-preparacao.txt: 28 verificações aprovadas; código de saída 0.
+04-teste-carga.txt: 15 verificações aprovadas; código de saída 0.
+05-teste-validacao.txt: 9 verificações aprovadas; código de saída 0.
+Total: 78 verificações aprovadas.
+04_validar_banco.sql: 37 de 37 verificações OK.
+05_comparar_com_dataset.py: seis comparações sem divergências.
+07-provas-contains.txt: repetição da faixa aceita; ocorrência idêntica e outra faixa na mesma posição rejeitadas.
+
+CAPTURAS
+Dez capturas reais do cliente mysql, em GTK/VTE, com Xvfb em desktop separado.
+Consultas exatas SELECT COUNT(*) e SELECT * LIMIT 10; todas as colunas visíveis.
+
+INTEGRIDADE DOS ARQUIVOS
+Dataset: f41f7308630baea710bef39038190e672b1760f0995888762b9709895596de24
+911373e39d4d32f9c45d61c18239fdbeab8012f4844a2e12bf26267d583442e7  modelo-conceitual.brM3
+9e548f302875f2d10c77b38960a7dcd03cfb88cf98ec43e85b21c77150af7aa3  modelo-conceitual.png
+54377eae972d3027c375ff189eac142e83eef5d943c20d6d294c96640a3a76e8  modelo-fisico.txt
+2b234466ee958b056f89cea73ecbbfdf9d49ec4a5769d06dbfe64c8630eda603  modelo-logico.brM3
+59087fda771a9b49d7a984a98cea113775da3b9f95d8cce74a5cd516ea205bd7  modelo-logico.png
+bad1b8074a66acfdd446dac406c12fafd9d52c41f4a3416ea7cc7fed397a34fb  scripts/01_criar_banco.sql
+caee3e72d28141260cb3ef4ab8a98c6c054bf992e89ee25fdfc8672322b6eae1  scripts/02_preparar_dados.py
+01e502066b13c140eca6772c73e5666a21071c078e4c6c38b2f50576fb81fb66  scripts/03_popular_banco.py
+09ff3bdbf915b8b1ee7e8263d775db7fb4fa497d8a6f6701d222e75d8c187e14  scripts/04_validar_banco.sql
+26978b73c38a8a122035191edb74079c544c03e730bab6c5e037dd238e26adba  scripts/05_comparar_com_dataset.py
+d0cdba216a2e1f68a4626be206605ee7a682907ba92a34d194f75e22bcdf1d49  scripts/baixar_dataset.py
+bb6ce7b535cb75343c1b94c4c1dcce1ef77170a863f9397d0b14eb983bb45e2f  scripts/testes/testar_carga.py
+c6a9259358e8cc6f50f04080a143ca65ea2f43cbfd41de3c34bfcdb5400e1a08  scripts/testes/testar_criacao.sh
+57abf45d1b8b921ae5379149ab1b8ad6041de9fb1e737a55ceccac8c1d5a4b64  scripts/testes/testar_preparacao.py
+96d604699e505d3fcca3e84bea1e51304143d9f359312ec1e7dcc369140ad308  scripts/testes/testar_validacao.sh
+
+REGISTROS INCLUÍDOS
+00-modelos-dataset.txt
+01-teste-criacao.txt
+02-teste-preparacao.txt
+03-preparacao.txt
+04-teste-carga.txt
+05-teste-validacao.txt
+06-conferencia-fisico-sql.txt
+07-provas-contains.txt
+reconstrucao-banco.txt
+validacao-banco.txt
+capturas-consultas.txt
+
+Escopo: preparação, população, comparação com CSV e dados preservados.
+Criação, validação e testes ajustados à PK tripla e ao UNIQUE.
+Os registros em historico/ correspondem às versões anteriores.

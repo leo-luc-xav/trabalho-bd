@@ -1,0 +1,173 @@
+CONSULTA EXECUTADA: SELECT COUNT(*) FROM Playlist;
+
+mysql> SELECT COUNT(*) FROM Playlist;
++----------+
+| COUNT(*) |
++----------+
+|     1000 |
++----------+
+1 row in set (0.00 sec)
+
+mysql>
+
+
+CONSULTA EXECUTADA: SELECT * FROM Playlist LIMIT 10;
+
+mysql> SELECT * FROM Playlist LIMIT 10;
++----+----------------------+---------------+---------------+-----------+-------------+
+| id | name                 | num_followers | collaborative | num_edits | modified_at |
++----+----------------------+---------------+---------------+-----------+-------------+
+|  0 | Throwbacks           |             1 |             0 |         6 | 2017-04-29  |
+|  1 | Awesome Playlist     |             1 |             0 |         5 | 2017-09-28  |
+|  2 | korean               |             1 |             0 |        18 | 2017-09-18  |
+|  3 | mat                  |             1 |             0 |         4 | 2017-07-26  |
+|  4 | 90s                  |             2 |             0 |         7 | 2014-06-02  |
+|  5 | Wedding              |             1 |             0 |         3 | 2015-05-07  |
+|  6 | I Put A Spell On You |             1 |             0 |         2 | 2016-10-22  |
+|  7 | 2017                 |             1 |             0 |        38 | 2017-10-30  |
+|  8 | BOP                  |             2 |             0 |        21 | 2017-10-26  |
+|  9 | old country          |             1 |             0 |        10 | 2017-08-04  |
++----+----------------------+---------------+---------------+-----------+-------------+
+10 rows in set (0.00 sec)
+
+mysql>
+
+
+CONSULTA EXECUTADA: SELECT COUNT(*) FROM Track;
+
+mysql> SELECT COUNT(*) FROM Track;
++----------+
+| COUNT(*) |
++----------+
+|    34443 |
++----------+
+1 row in set (0.00 sec)
+
+mysql>
+
+
+CONSULTA EXECUTADA: SELECT * FROM Track LIMIT 10;
+
+mysql> SELECT * FROM Track LIMIT 10;
++--------------------------------------+----------------------------------+----------+---------------------------------------+--------------------------------------+
+| id                                   | name                             | duration | artist_id                             | album_id                             |
++--------------------------------------+----------------------------------+----------+---------------------------------------+--------------------------------------+
+| spotify:track:000mA0etY38nKdvf1N04af | If I Gave Myself To Someone Else |   214506 | spotify:artist:2tppd6KkhK4ULAd217Ecq1 | spotify:album:662PiU3dRsilN0Gp87IiSF |
+| spotify:track:000xQL6tZNLJzIrtIgxqSl | Still Got Time                   |   188490 | spotify:artist:5ZsFI1h6hIdQRw2ti0hz81 | spotify:album:2kGUeTGnkLOYlinKRJe47G |
+| spotify:track:006AVH7fq061voGXkUiII4 | Fingertips                       |   191572 | spotify:artist:5xxkw4ElO0WX3v4i1W5kAQ | spotify:album:3MksslTJffj1jqxGkQt8Tm |
+| spotify:track:006PJvsr6CyV3JdBf7wiNF | Crumble the Satellite            |   305320 | spotify:artist:0k7Xl1pqI3tu8sSEjo5oEg | spotify:album:0vUjMmaQwKyplM1cf5HQ8G |
+| spotify:track:006yrnQMCZpiUgkR612gC8 | Caliber                          |   123411 | spotify:artist:7pFeBzX627ff0VnN6bxPR4 | spotify:album:0cHT4ll3sEPyFFWoFuibMl |
+| spotify:track:00BuKLSAFkaEkaVAgIMbeA | Telephone                        |   220626 | spotify:artist:1HY2Jd0NmPuamShAr6KMms | spotify:album:67j3NJodNRI8USUwKwTZA6 |
+| spotify:track:00Ci0EXS4fNPnkTbS6wkOh | Electric Love - Oliver Remix     |   253880 | spotify:artist:1KP6TWI40m7p3QBTU6u2xo | spotify:album:2Y81I8p6wKD13rSgp9aujA |
+| spotify:track:00CmjeeHvAVKvx3tcIiZTy | Two Lovers                       |   166732 | spotify:artist:1cjZk1xXn3YCToNg3uJpA7 | spotify:album:4dfP6ztb54XjPNDMOQ1MSL |
+| spotify:track:00DYRuYJQzfI6dH4Adkimo | The Struggle                     |   198093 | spotify:artist:6py4uFIC7T6RdrZnH6hFYJ | spotify:album:2SaXwYxXrY96oigcYX0q4W |
+| spotify:track:00DlEKhhlQNtjnJk7xqB9O | Something Different              |   282464 | spotify:artist:6gZq1Q6bdOxsUPUG1TaFbF | spotify:album:43crHBVr5O6Z71eLsvq0JG |
++--------------------------------------+----------------------------------+----------+---------------------------------------+--------------------------------------+
+10 rows in set (0.00 sec)
+
+mysql>
+
+
+CONSULTA EXECUTADA: SELECT COUNT(*) FROM Artist;
+
+mysql> SELECT COUNT(*) FROM Artist;
++----------+
+| COUNT(*) |
++----------+
+|     9754 |
++----------+
+1 row in set (0.00 sec)
+
+mysql>
+
+
+CONSULTA EXECUTADA: SELECT * FROM Artist LIMIT 10;
+
+mysql> SELECT * FROM Artist LIMIT 10;
++---------------------------------------+-------------------+
+| id                                    | name              |
++---------------------------------------+-------------------+
+| spotify:artist:006Mv4bnAJGVnasH1pbDEO | Husbands          |
+| spotify:artist:007v73u6rZJTbjSxk7kEHv | Boco              |
+| spotify:artist:009IKtLg2rg2QMbvNtWaoh | Pressure          |
+| spotify:artist:00BueEoowSUVGZoCR5yIRL | Tracie Thoms      |
+| spotify:artist:00FQb4jTyendYWaN8pK0wa | Lana Del Rey      |
+| spotify:artist:00G1NTDAoU7rBpjG4KoYAM | DJ Krush          |
+| spotify:artist:00OF0nwYaoBSO3AnPVq3vE | Johnny Stimson    |
+| spotify:artist:00TKPo9MxwZ0j4ooveIxWZ | Loote             |
+| spotify:artist:00UuF3fAevVz8L0f1WfiQ6 | Sleepy John Estes |
+| spotify:artist:00XhexlJEXQstHimpZN910 | Brytiago          |
++---------------------------------------+-------------------+
+10 rows in set (0.00 sec)
+
+mysql>
+
+
+CONSULTA EXECUTADA: SELECT COUNT(*) FROM Album;
+
+mysql> SELECT COUNT(*) FROM Album;
++----------+
+| COUNT(*) |
++----------+
+|    19261 |
++----------+
+1 row in set (0.00 sec)
+
+mysql>
+
+
+CONSULTA EXECUTADA: SELECT * FROM Album LIMIT 10;
+
+mysql> SELECT * FROM Album LIMIT 10;
++--------------------------------------+--------------------------------------------------------------------------------+
+| id                                   | name                                                                           |
++--------------------------------------+--------------------------------------------------------------------------------+
+| spotify:album:0038RxUVJ1RFV3BT1Ljyj0 | Merry Christmas And Happy New Year                                             |
+| spotify:album:004EYz2DQttcGvyTQGDmLp | Merry Christmas Baby / White Christmas                                         |
+| spotify:album:004VEDgEWpB9XUuCnj0Ddr | Essential Halloween Classics - The Top 20 Best Ever Halloween Hits Of All Time |
+| spotify:album:004VMMAKhGnFcep6ymPqS1 | Origins Soundtrack                                                             |
+| spotify:album:008GW0L0wtSqqFW2jprVCC | TaKillYa                                                                       |
+| spotify:album:009lBg76AFxbQdUccyVaMB | Punk Goes Classic Rock                                                         |
+| spotify:album:00B6TWk6ykE81Itf5InD4I | Corridos Perrones 1                                                            |
+| spotify:album:00DKLvomMIGBjB3NvYDWfU | Trap Or Die 3                                                                  |
+| spotify:album:00DpCtHn284WiPNunv1QG8 | K-LOVE Fan Awards: Songs of the Year (2015 Mash-Up)                            |
+| spotify:album:00EZ3edHfcpcHJpRl3QcQX | Songs From The Big Chair                                                       |
++--------------------------------------+--------------------------------------------------------------------------------+
+10 rows in set (0.00 sec)
+
+mysql>
+
+
+CONSULTA EXECUTADA: SELECT COUNT(*) FROM Contains;
+
+mysql> SELECT COUNT(*) FROM Contains;
++----------+
+| COUNT(*) |
++----------+
+|    67503 |
++----------+
+1 row in set (0.03 sec)
+
+mysql>
+
+
+CONSULTA EXECUTADA: SELECT * FROM Contains LIMIT 10;
+
+mysql> SELECT * FROM Contains LIMIT 10;
++-------------+----------+--------------------------------------+
+| playlist_id | position | track_id                             |
++-------------+----------+--------------------------------------+
+|           0 |        0 | spotify:track:0UaMYEvWZi0ZqiDOoHU3YI |
+|           0 |        1 | spotify:track:6I9VzXrHxO9rA9A5euc8Ak |
+|           0 |        2 | spotify:track:0WqIKmW4BTrj3eJFmnCKMv |
+|           0 |        3 | spotify:track:1AWQoqb9bSvzTjaLralEkT |
+|           0 |        4 | spotify:track:1lzr43nnXAijIGYnCT8M8H |
+|           0 |        5 | spotify:track:0XUfyU2QviPAs6bxSpXYG4 |
+|           0 |        6 | spotify:track:68vgtRHr7iZHpzGpon6Jlo |
+|           0 |        7 | spotify:track:3BxWKCI06eQ5Od8TY2JBeA |
+|           0 |        8 | spotify:track:7H6ev70Weq6DdpZyyTmUXk |
+|           0 |        9 | spotify:track:2PpruBYCo4H7WOBJ7Q2EwM |
++-------------+----------+--------------------------------------+
+10 rows in set (0.00 sec)
+
+mysql>

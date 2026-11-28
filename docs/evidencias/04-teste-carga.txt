@@ -1,0 +1,36 @@
+Início: 2026-11-01T18:14:56-03:00
+$ python3 scripts/testes/testar_carga.py
+PASS  banco recriado para o teste de erro
+PASS  carga com faixa inexistente falha
+PASS  carga com erro não deixa registros
+PASS  banco recriado vazio
+PASS  preparação dos dados
+PASS  carga executa sem erro
+Artist       9754 registros inseridos
+Album       19261 registros inseridos
+Playlist     1000 registros inseridos
+Track       34443 registros inseridos
+Contains    67503 registros inseridos
+
+Tabela     Arquivo    Banco
+Artist        9754     9754
+Album        19261    19261
+Playlist      1000     1000
+Track        34443    34443
+Contains     67503    67503
+
+Banco populado com sucesso.
+PASS  Artist: 9754 registros idênticos aos do arquivo
+PASS  Album: 19261 registros idênticos aos do arquivo
+PASS  Playlist: 1000 registros idênticos aos do arquivo
+PASS  Track: 34443 registros idênticos aos do arquivo
+PASS  Contains: 67503 registros idênticos aos do arquivo
+PASS  nenhuma chave estrangeira órfã
+PASS  751 faixas repetidas na mesma playlist preservadas
+PASS  posições de cada playlist contínuas a partir de 0
+PASS  recarga sobre banco populado é recusada
+
+RESULTADO: todos os testes passaram
+
+Fim: 2026-11-01T18:15:06-03:00
+Código de saída: 0

@@ -1,0 +1,20 @@
+Conferência do modelo físico e do script de criação — 2026-11-01T18:15:23-03:00
+Os dois arquivos foram executados em bancos vazios distintos da mesma instância.
+
+Colunas: idênticos (18 registros de metadados).
+[["Album", "id", 1, "varchar(64)", "NO", "ascii", "ascii_bin", null, ""], ["Album", "name", 2, "varchar(255)", "NO", "utf8mb4", "utf8mb4_0900_ai_ci", null, ""], ["Artist", "id", 1, "varchar(64)", "NO", "ascii", "ascii_bin", null, ""], ["Artist", "name", 2, "varchar(255)", "NO", "utf8mb4", "utf8mb4_0900_ai_ci", null, ""], ["Contains", "playlist_id", 1, "int unsigned", "NO", null, null, null, ""], ["Contains", "position", 2, "int unsigned", "NO", null, null, null, ""], ["Contains", "track_id", 3, "varchar(64)", "NO", "ascii", "ascii_bin", null, ""], ["Playlist", "id", 1, "int unsigned", "NO", null, null, null, ""], ["Playlist", "name", 2, "varchar(255)", "NO", "utf8mb4", "utf8mb4_0900_ai_ci", null, ""], ["Playlist", "num_followers", 3, "int unsigned", "NO", null, null, null, ""], ["Playlist", "collaborative", 4, "tinyint(1)", "NO", null, null, null, ""], ["Playlist", "num_edits", 5, "int unsigned", "NO", null, null, null, ""], ["Playlist", "modified_at", 6, "date", "NO", null, null, null, ""], ["Track", "id", 1, "varchar(64)", "NO", "ascii", "ascii_bin", null, ""], ["Track", "name", 2, "varchar(255)", "NO", "utf8mb4", "utf8mb4_0900_ai_ci", null, ""], ["Track", "duration", 3, "int unsigned", "NO", null, null, null, ""], ["Track", "artist_id", 4, "varchar(64)", "NO", "ascii", "ascii_bin", null, ""], ["Track", "album_id", 5, "varchar(64)", "NO", "ascii", "ascii_bin", null, ""]]
+
+PKs: idênticos (7 registros de metadados).
+[["Album", "id", 1], ["Artist", "id", 1], ["Contains", "track_id", 1], ["Contains", "playlist_id", 2], ["Contains", "position", 3], ["Playlist", "id", 1], ["Track", "id", 1]]
+
+UNIQUE: idênticos (2 registros de metadados).
+[["Contains", "UQ_Contains_Playlist_Position", "playlist_id", 1], ["Contains", "UQ_Contains_Playlist_Position", "position", 2]]
+
+FKs: idênticos (4 registros de metadados).
+[["Contains", "playlist_id", "Playlist", "id", "CASCADE", "CASCADE"], ["Contains", "track_id", "Track", "id", "RESTRICT", "CASCADE"], ["Track", "album_id", "Album", "id", "RESTRICT", "CASCADE"], ["Track", "artist_id", "Artist", "id", "RESTRICT", "CASCADE"]]
+
+CHECK: idênticos (1 registros de metadados).
+[["(`collaborative` in (0,1))"]]
+
+Tabelas: idênticos (5 registros de metadados).
+[["Album", "InnoDB", "utf8mb4_0900_ai_ci"], ["Artist", "InnoDB", "utf8mb4_0900_ai_ci"], ["Contains", "InnoDB", "utf8mb4_0900_ai_ci"], ["Playlist", "InnoDB", "utf8mb4_0900_ai_ci"], ["Track", "InnoDB", "utf8mb4_0900_ai_ci"]]

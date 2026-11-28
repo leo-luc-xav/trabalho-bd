@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+data/processados/
+docs/relatorio/latex/*.aux
+docs/relatorio/latex/*.log
+docs/relatorio/latex/*.out
+docs/relatorio/latex/*.synctex.gz

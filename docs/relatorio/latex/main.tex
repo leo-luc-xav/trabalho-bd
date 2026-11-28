@@ -1,0 +1,326 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{brazil.ldf}{\usepackage[brazil]{babel}}{%
+  \renewcommand{\tablename}{Tabela}%
+  \renewcommand{\figurename}{Figura}%
+}
+\IfFileExists{ptmr8t.tfm}{\usepackage{times}}{\usepackage{lmodern}}
+\usepackage[left=3cm,right=2cm,top=3cm,bottom=2cm]{geometry}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{array,tabularx,booktabs,longtable}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{iftex}
+\ifXeTeX
+  \font\fontesql="[lmmono10-regular.otf]" at 9pt
+\else\ifLuaTeX
+  \font\fontesql="file:lmmono10-regular.otf" at 9pt
+\else
+  \newcommand{\fontesql}{\ttfamily}
+  \lstset{literate={í}{{\'i}}1 {—}{{\char22}}1}
+\fi\fi
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\onehalfspacing
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\campo}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\arquivo}[1]{\nolinkurl{#1}}
+\newcommand{\lacuna}[1]{\par\noindent\textbf{[inserir #1 aqui]}\par}
+\newcommand{\imagem}[2][]{%
+  \IfFileExists{#2}{\includegraphics[#1]{#2}}{%
+    \fbox{\parbox{0.9\linewidth}{\centering
+      [inserir o arquivo \arquivo{#2} aqui]}}%
+  }%
+}
+\renewcommand{\thesubsection}{(\alph{subsection})}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+
+{\large Banco de Dados I --- ICP489\par}
+{\large Semestre 2026.2\par}
+
+\vspace{1.8cm}
+
+{\large\bfseries Alunos --- Grupo 9\par}
+
+\vspace{0.5cm}
+
+\begin{tabular}{@{}lr@{}}
+Giovanni Ornellas & 120136123\\
+Leonardo Lucena Xavier & 120027706\\
+Lucas Motta & 120053781\\
+Rayssa Gomes & 121147339\\
+Vinicius Moura Andrade & 123217902\\
+\end{tabular}
+
+\vfill
+
+{\Large\bfseries Trabalho Final --- Parte 2\par}
+
+\vspace{0.6cm}
+
+{\Large\bfseries Spotify Million Playlist Dataset\par}
+
+\vspace{1.6cm}
+
+{\large Professora: Vivian dos Santos Silva\par}
+
+\vfill
+
+{\large Rio de Janeiro\par}
+{\large 2026\par}
+
+\end{titlepage}
+
+\setcounter{page}{1}
+\hypersetup{pageanchor=true}
+
+\section{Introdução}
+
+Este trabalho apresenta os modelos lógico e físico e a criação de um
+banco MySQL sobre playlists, faixas, artistas e álbuns. Foi usado o
+modelo conceitual da Parte 1 e um recorte do
+\textit{Spotify Million Playlist Dataset} (MPD).
+
+\section{Datasets}
+
+Foi mantido o recorte de 1.000 playlists do arquivo
+\arquivo{mpd.slice.0-999.json}, utilizado na Parte 1. O MPD foi
+disponibilizado pelo Spotify para o \textit{RecSys Challenge 2018}\footnote{Apresentação do conjunto de dados:
+\url{https://www.aicrowd.com/challenges/spotify-million-playlist-dataset-challenge}.}.
+A versão em CSV contém 67.503 linhas e 18 campos. Cada linha representa
+uma ocorrência de faixa em uma playlist, com sua posição e os atributos
+da playlist, da faixa, do artista e do álbum.
+
+O recorte reúne 34.443 faixas, 9.754 artistas e 19.261 álbuns distintos.
+Há 751 pares de playlist e faixa com mais de uma ocorrência. Essas
+repetições são preservadas, pois a mesma música pode aparecer em
+posições diferentes de uma playlist.
+
+\clearpage
+\section{Projeto do Banco de Dados}
+
+\subsection{Modelo Conceitual}
+
+O modelo representa as entidades \textit{Playlist}, \textit{Track},
+\textit{Artist} e \textit{Album}. O relacionamento \textit{Contains}
+associa playlists e faixas e tem \campo{position} como identificador
+da ocorrência. As quantidades de faixas, artistas e álbuns e a duração
+total da playlist são derivadas dos relacionamentos e não são
+armazenadas como atributos.
+
+\begin{figure}[H]
+\centering
+\imagem[trim=160bp 0bp 0bp 150bp,clip,width=\textwidth,height=0.50\textheight,keepaspectratio]{imagens/modelo-conceitual.png}
+\caption{Modelo conceitual.}
+\label{fig:conceitual}
+\end{figure}
+
+\clearpage
+\subsection{Modelo Lógico}
+
+Cada entidade foi convertida em uma tabela. Os relacionamentos 1:N
+foram representados pelas FKs de \textit{Track}. O relacionamento N:N
+entre playlists e faixas deu origem à tabela \textit{Contains}.
+
+\begin{figure}[H]
+\centering
+\imagem[trim=190bp 0bp 0bp 280bp,clip,width=\textwidth]{imagens/modelo-logico.png}
+\caption{Modelo lógico.}
+\label{fig:logico}
+\end{figure}
+
+\begin{table}[H]
+\small
+\singlespacing
+\renewcommand{\arraystretch}{1.2}
+\centering
+\caption{Relações, com PKs sublinhadas e FKs indicadas por setas.}
+\label{tab:relacoes}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Tabela} & \textbf{Atributos e chaves}\\
+\midrule
+Playlist & \underline{\campo{id}}, \campo{name}, \campo{num_followers}, \campo{collaborative}, \campo{num_edits}, \campo{modified_at}\\
+Track & \underline{\campo{id}}, \campo{name}, \campo{duration}, \campo{fk_Artist_id} $\to$ Artist.id, \campo{fk_Album_id} $\to$ Album.id\\
+Artist & \underline{\campo{id}}, \campo{name}\\
+Album & \underline{\campo{id}}, \campo{name}\\
+Contains & \underline{\campo{fk_Track_id}} $\to$ Track.id, \underline{\campo{fk_Playlist_id}} $\to$ Playlist.id, \underline{\campo{position}}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A PK de \textit{Contains} reúne a faixa, a playlist e a posição.
+Uma restrição \campo{UNIQUE} sobre a playlist e a posição
+impede duas músicas na mesma posição.
+A mesma música pode se repetir em posições diferentes.
+
+\clearpage
+\subsection{Modelo Físico}
+
+O banco foi criado no MySQL 8.0, com tabelas InnoDB e codificação
+\campo{utf8mb4}. As FKs receberam os nomes usados na
+Tabela~\ref{tab:fks}, mantendo as referências do modelo lógico.
+
+\begin{table}[H]
+\small
+\singlespacing
+\renewcommand{\arraystretch}{1.2}
+\centering
+\caption{Tipos de todas as colunas.}
+\label{tab:tipos}
+\begin{tabularx}{\textwidth}{@{}p{2.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+\textbf{Tabela} & \textbf{Colunas} & \textbf{Tipo}\\
+\midrule
+Artist e Album & \campo{id} & \campo{VARCHAR(64)}\\
+Artist e Album & \campo{name} & \campo{VARCHAR(255)}\\
+Playlist & \campo{id}, \campo{num_followers}, \campo{num_edits} & \campo{INT UNSIGNED}\\
+Playlist & \campo{name} & \campo{VARCHAR(255)}\\
+Playlist & \campo{collaborative} & \campo{BOOLEAN}\\
+Playlist & \campo{modified_at} & \campo{DATE}\\
+Track & \campo{id}, \campo{artist_id}, \campo{album_id} & \campo{VARCHAR(64)}\\
+Track & \campo{name} & \campo{VARCHAR(255)}\\
+Track & \campo{duration} & \campo{INT UNSIGNED}\\
+Contains & \campo{playlist_id}, \campo{position} & \campo{INT UNSIGNED}\\
+Contains & \campo{track_id} & \campo{VARCHAR(64)}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Todas as colunas são \campo{NOT NULL}. Os IDs de faixas, artistas e
+álbuns usam \campo{ascii_bin}, distinguindo maiúsculas e minúsculas.
+A duração aceita zero. O campo \campo{collaborative} é
+\campo{BOOLEAN} no modelo lógico e no físico, com
+\campo{CHECK (collaborative IN (0, 1))}.
+
+Em \textit{Contains}, a PK é
+(\campo{track_id}, \campo{playlist_id}, \campo{position}) e a restrição
+de unicidade é \campo{UNIQUE} (\campo{playlist_id}, \campo{position}).
+
+\begin{table}[H]
+\small
+\singlespacing
+\renewcommand{\arraystretch}{1.2}
+\centering
+\caption{Integridade referencial.}
+\label{tab:fks}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X ll@{}}
+\toprule
+\textbf{Referência} & \textbf{ON DELETE} & \textbf{ON UPDATE}\\
+\midrule
+\campo{Track.artist_id} $\to$ \campo{Artist.id} & RESTRICT & CASCADE\\
+\campo{Track.album_id} $\to$ \campo{Album.id} & RESTRICT & CASCADE\\
+\campo{Contains.playlist_id} $\to$ \campo{Playlist.id} & CASCADE & CASCADE\\
+\campo{Contains.track_id} $\to$ \campo{Track.id} & RESTRICT & CASCADE\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Na carga, as entidades foram reunidas por identificador e todas as
+ocorrências foram mantidas. Os valores true/false foram convertidos
+para 1/0 e os timestamps para datas em UTC. O banco carregado coincidiu
+com o CSV, sem referências órfãs.
+
+As capturas mostram a contagem e dez registros completos de cada tabela.
+
+\clearpage
+\noindent\textbf{Definição SQL do modelo físico.}\par
+
+\begingroup
+\singlespacing
+\lstinputlisting[
+  basicstyle=\fontsize{9}{10.5}\selectfont\fontesql,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
+]{modelos/modelo-fisico.txt}
+\endgroup
+
+\clearpage
+\begin{figure}[H]
+\centering
+\imagem[width=0.50\textwidth]{imagens/01_playlist_count.png}
+\caption{Total de registros em Playlist.}
+\label{fig:playlist-contagem}
+
+\vspace{0.6cm}
+
+\imagem[width=0.78\textwidth]{imagens/02_playlist_limit10.png}
+\caption{Dez registros de Playlist.}
+\label{fig:playlist}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\imagem[width=0.50\textwidth]{imagens/03_track_count.png}
+\caption{Total de registros em Track.}
+\label{fig:track-contagem}
+
+\vspace{0.6cm}
+
+\imagem[width=\textwidth]{imagens/04_track_limit10.png}
+\caption{Dez registros de Track.}
+\label{fig:track}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\imagem[width=0.50\textwidth]{imagens/05_artist_count.png}
+\caption{Total de registros em Artist.}
+\label{fig:artist-contagem}
+
+\vspace{0.6cm}
+
+\imagem[width=0.78\textwidth]{imagens/06_artist_limit10.png}
+\caption{Dez registros de Artist.}
+\label{fig:artist}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\imagem[width=0.50\textwidth]{imagens/07_album_count.png}
+\caption{Total de registros em Album.}
+\label{fig:album-contagem}
+
+\vspace{0.6cm}
+
+\imagem[width=\textwidth]{imagens/08_album_limit10.png}
+\caption{Dez registros de Album.}
+\label{fig:album}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\imagem[width=0.50\textwidth]{imagens/09_contains_count.png}
+\caption{Total de registros em Contains.}
+\label{fig:contains-contagem}
+
+\vspace{0.6cm}
+
+\imagem[width=\textwidth]{imagens/10_contains_limit10.png}
+\caption{Dez registros de Contains.}
+\label{fig:contains}
+\end{figure}
+
+
+\section{Declaração de Uso de IA}
+
+Foi utilizada inteligência artificial como apoio à pesquisa de bases de dados para o trabalho, auxiliando na identificação de conjuntos de dados relacionados a possíveis temas.
+
+\end{document}

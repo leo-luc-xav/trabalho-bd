@@ -1,0 +1,43 @@
+Reconstrução do banco do zero — 29/10/2026 00:42 (-03)
+MySQL: 8.0.46 · Python: 3.10.12 · PyMySQL 1.2.3
+MySQL no contêiner bd-grupo9-mysql (127.0.0.1:3307, MYSQL_PORT=3307); caminhos relativos à raiz do repositório
+
+$ mysql -u root -p < scripts/01_criar_banco.sql
+(exit 0)
++-----------------------+
+| Tables_in_spotify_mpd |
++-----------------------+
+| Album                 |
+| Artist                |
+| Contains              |
+| Playlist              |
+| Track                 |
++-----------------------+
+
+$ python3 scripts/02_preparar_dados.py
+Lendo data/dataset.csv...
+Artist       9754 registros -> data/processados/artist.csv
+Album       19261 registros -> data/processados/album.csv
+Playlist     1000 registros -> data/processados/playlist.csv
+Track       34443 registros -> data/processados/track.csv
+Contains    67503 registros -> data/processados/contains.csv
+
+Dados preparados com sucesso.
+(exit 0)
+
+$ python3 scripts/03_popular_banco.py
+Artist       9754 registros inseridos
+Album       19261 registros inseridos
+Playlist     1000 registros inseridos
+Track       34443 registros inseridos
+Contains    67503 registros inseridos
+
+Tabela     Arquivo    Banco
+Artist        9754     9754
+Album        19261    19261
+Playlist      1000     1000
+Track        34443    34443
+Contains     67503    67503
+
+Banco populado com sucesso.
+(exit 0)

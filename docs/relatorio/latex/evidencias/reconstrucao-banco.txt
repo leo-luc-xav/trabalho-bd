@@ -1,0 +1,63 @@
+Reconstrução corrigida — 2026-11-01T18:15:15-03:00
+
+MySQL 8.0.46 · Python 3.12.3 · PyMySQL 1.2.3
+
+Instância temporária independente.
+
+Início: 2026-11-01T18:15:15-03:00
+$ /usr/bin/mysql --default-character-set=utf8mb4
+
+Fim: 2026-11-01T18:15:16-03:00
+Código de saída: 0
+
+
+Início: 2026-11-01T18:15:16-03:00
+$ /usr/bin/mysql --default-character-set=utf8mb4 --table -e SHOW TABLES FROM spotify_mpd
++-----------------------+
+| Tables_in_spotify_mpd |
++-----------------------+
+| Album                 |
+| Artist                |
+| Contains              |
+| Playlist              |
+| Track                 |
++-----------------------+
+
+Fim: 2026-11-01T18:15:16-03:00
+Código de saída: 0
+
+
+Início: 2026-11-01T18:15:16-03:00
+$ python3 scripts/02_preparar_dados.py
+Lendo /tmp/bd-conferencia-pk-4ltkk_e7/depois/Grupo9-Parte2/data/dataset.csv...
+Artist       9754 registros -> /tmp/bd-conferencia-pk-4ltkk_e7/depois/Grupo9-Parte2/data/processados/artist.csv
+Album       19261 registros -> /tmp/bd-conferencia-pk-4ltkk_e7/depois/Grupo9-Parte2/data/processados/album.csv
+Playlist     1000 registros -> /tmp/bd-conferencia-pk-4ltkk_e7/depois/Grupo9-Parte2/data/processados/playlist.csv
+Track       34443 registros -> /tmp/bd-conferencia-pk-4ltkk_e7/depois/Grupo9-Parte2/data/processados/track.csv
+Contains    67503 registros -> /tmp/bd-conferencia-pk-4ltkk_e7/depois/Grupo9-Parte2/data/processados/contains.csv
+
+Dados preparados com sucesso.
+
+Fim: 2026-11-01T18:15:17-03:00
+Código de saída: 0
+
+
+Início: 2026-11-01T18:15:17-03:00
+$ python3 scripts/03_popular_banco.py
+Artist       9754 registros inseridos
+Album       19261 registros inseridos
+Playlist     1000 registros inseridos
+Track       34443 registros inseridos
+Contains    67503 registros inseridos
+
+Tabela     Arquivo    Banco
+Artist        9754     9754
+Album        19261    19261
+Playlist      1000     1000
+Track        34443    34443
+Contains     67503    67503
+
+Banco populado com sucesso.
+
+Fim: 2026-11-01T18:15:19-03:00
+Código de saída: 0

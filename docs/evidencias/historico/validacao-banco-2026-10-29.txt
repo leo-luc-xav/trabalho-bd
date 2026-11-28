@@ -1,0 +1,82 @@
+Validação do banco populado (T09) — 29/10/2026 00:51 (-03)
+MySQL: 8.0.46 · banco populado conforme docs/evidencias/reconstrucao-banco.txt
+MySQL no contêiner bd-grupo9-mysql (127.0.0.1:3307, MYSQL_PORT=3307)
+
+$ mysql -u root -p -t < scripts/04_validar_banco.sql
++-------------------------+----------+--------+--------+
+| verificacao             | esperado | obtido | status |
++-------------------------+----------+--------+--------+
+| 1.1 Artist: registros   |     9754 |   9754 | OK     |
+| 1.2 Album: registros    |    19261 |  19261 | OK     |
+| 1.3 Playlist: registros |     1000 |   1000 | OK     |
+| 1.4 Track: registros    |    34443 |  34443 | OK     |
+| 1.5 Contains: registros |    67503 |  67503 | OK     |
++-------------------------+----------+--------+--------+
++-----------------------------+-------------------------------------------------------------------+-------------------------------------------------------------------+--------+
+| verificacao                 | esperado                                                          | obtido                                                            | status |
++-----------------------------+-------------------------------------------------------------------+-------------------------------------------------------------------+--------+
+| 2.1 PK de Album             | id                                                                | id                                                                | OK     |
+| 2.1 PK de Artist            | id                                                                | id                                                                | OK     |
+| 2.1 PK de Contains          | playlist_id,position                                              | playlist_id,position                                              | OK     |
+| 2.1 PK de Playlist          | id                                                                | id                                                                | OK     |
+| 2.1 PK de Track             | id                                                                | id                                                                | OK     |
+| 2.2 FK FK_Contains_Playlist | Contains.playlist_id -> Playlist.id DELETE CASCADE UPDATE CASCADE | Contains.playlist_id -> Playlist.id DELETE CASCADE UPDATE CASCADE | OK     |
+| 2.2 FK FK_Contains_Track    | Contains.track_id -> Track.id DELETE RESTRICT UPDATE CASCADE      | Contains.track_id -> Track.id DELETE RESTRICT UPDATE CASCADE      | OK     |
+| 2.2 FK FK_Track_Album       | Track.album_id -> Album.id DELETE RESTRICT UPDATE CASCADE         | Track.album_id -> Album.id DELETE RESTRICT UPDATE CASCADE         | OK     |
+| 2.2 FK FK_Track_Artist      | Track.artist_id -> Artist.id DELETE RESTRICT UPDATE CASCADE       | Track.artist_id -> Artist.id DELETE RESTRICT UPDATE CASCADE       | OK     |
+| 2.3 Total de FKs declaradas | 4                                                                 | 4                                                                 | OK     |
++-----------------------------+-------------------------------------------------------------------+-------------------------------------------------------------------+--------+
++-----------------------------------------------+----------+--------+--------+
+| verificacao                                   | esperado | obtido | status |
++-----------------------------------------------+----------+--------+--------+
+| 3.1 Artist: ids repetidos                     |        0 |      0 | OK     |
+| 3.2 Album: ids repetidos                      |        0 |      0 | OK     |
+| 3.3 Playlist: ids repetidos                   |        0 |      0 | OK     |
+| 3.4 Track: ids repetidos                      |        0 |      0 | OK     |
+| 3.5 Contains: (playlist, posição) repetidos   |        0 |      0 | OK     |
++-----------------------------------------------+----------+--------+--------+
++---------------------------+----------+--------+--------+
+| verificacao               | esperado | obtido | status |
++---------------------------+----------+--------+--------+
+| 4.1 Track sem Artist      |        0 |      0 | OK     |
+| 4.2 Track sem Album       |        0 |      0 | OK     |
+| 4.3 Contains sem Playlist |        0 |      0 | OK     |
+| 4.4 Contains sem Track    |        0 |      0 | OK     |
++---------------------------+----------+--------+--------+
++-------------------------------------+----------+--------+--------+
+| verificacao                         | esperado | obtido | status |
++-------------------------------------+----------+--------+--------+
+| 5.1 Playlist sem nenhuma faixa      |        0 |      0 | OK     |
+| 5.2 Track fora de qualquer playlist |        0 |      0 | OK     |
+| 5.3 Artist sem nenhuma faixa        |        0 |      0 | OK     |
+| 5.4 Album sem nenhuma faixa         |        0 |      0 | OK     |
++-------------------------------------+----------+--------+--------+
++--------------------------------------------------------+----------+--------+--------+
+| verificacao                                            | esperado | obtido | status |
++--------------------------------------------------------+----------+--------+--------+
+| 6.1 Playlists com posições fora de 0..n-1              |        0 |      0 | OK     |
+| 6.2 Faixas repetidas na mesma playlist                 |      751 |    751 | OK     |
+| 6.3 Ocorrências além da primeira nessas repetições     |      782 |    782 | OK     |
++--------------------------------------------------------+----------+--------+--------+
++-------------------------------------------------+----------+--------+--------+
+| verificacao                                     | esperado | obtido | status |
++-------------------------------------------------+----------+--------+--------+
+| 7.1 Nomes vazios (todas as tabelas)             |        0 |      0 | OK     |
+| 7.2 Playlists colaborativas                     |       26 |     26 | OK     |
+| 7.3 Playlists não colaborativas                 |      974 |    974 | OK     |
+| 7.4 Faixas com duração 0                        |        2 |      2 | OK     |
+| 7.5 IDs fora do formato spotify:<tipo>:<base62> |        0 |      0 | OK     |
++-------------------------------------------------+----------+--------+--------+
+(exit 0)
+
+$ python3 scripts/05_comparar_com_dataset.py
+Lendo dataset.csv...
+OK    Contains (playlist, posição, faixa): 67503 na fonte, 67503 no banco, 0 ausentes, 0 a mais, 0 diferentes
+OK    Artist (nome): 9754 na fonte, 9754 no banco, 0 ausentes, 0 a mais, 0 diferentes
+OK    Album (nome): 19261 na fonte, 19261 no banco, 0 ausentes, 0 a mais, 0 diferentes
+OK    Track (nome, duração, artista, álbum): 34443 na fonte, 34443 no banco, 0 ausentes, 0 a mais, 0 diferentes
+OK    Playlist (nome, seguidores, colaborativa, edições, modificação): 1000 na fonte, 1000 no banco, 0 ausentes, 0 a mais, 0 diferentes
+OK    Agregados recalculados (faixas, álbuns, artistas, duração): 1000 na fonte, 1000 no banco, 0 ausentes, 0 a mais, 0 diferentes
+
+Banco idêntico ao dataset: nenhum registro perdido ou alterado.
+(exit 0)

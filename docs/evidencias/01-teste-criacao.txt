@@ -1,0 +1,33 @@
+Início: 2026-11-01T18:14:50-03:00
+$ bash scripts/testes/testar_criacao.sh
+PASS  criação, execução 1
+PASS  criação, execução 2
+PASS  5 tabelas criadas (Album,Artist,Contains,Playlist,Track)
+PASS  PK de Contains = (track_id,playlist_id,position)
+PASS  UNIQUE de Contains = (playlist_id,position)
+PASS  4 chaves estrangeiras
+PASS  dados básicos, com duração 0
+PASS  colunas de Playlist (id,name,num_followers,collaborative,num_edits,modified_at)
+PASS  mesma faixa em posições diferentes da playlist
+PASS  ocorrência idêntica (mesma faixa, playlist e posição) (1062 (23000) at line 1: Duplicate entry 'spotify:track:T-1-0' for key 'Contains.PRIMARY')
+PASS  outra faixa na mesma posição da playlist (1062 (23000) at line 1: Duplicate entry '1-0' for key 'Contains.UQ_Contains_Playlist_Position')
+PASS  Contains com playlist inexistente (1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`spotify_mpd`.`Contains`, CONSTRAINT `FK_Contains_Playlist` FOREIGN KEY (`playlist_id`) REFERENCES `Playlist` (`id`) ON DELETE CASCADE ON UPDATE CASCADE))
+PASS  Contains com faixa inexistente (1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`spotify_mpd`.`Contains`, CONSTRAINT `FK_Contains_Track` FOREIGN KEY (`track_id`) REFERENCES `Track` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE))
+PASS  Track com artista inexistente (1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`spotify_mpd`.`Track`, CONSTRAINT `FK_Track_Artist` FOREIGN KEY (`artist_id`) REFERENCES `Artist` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE))
+PASS  Track com álbum inexistente (1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`spotify_mpd`.`Track`, CONSTRAINT `FK_Track_Album` FOREIGN KEY (`album_id`) REFERENCES `Album` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE))
+PASS  nome nulo (1048 (23000) at line 1: Column 'name' cannot be null)
+PASS  duração negativa (1264 (22003) at line 1: Out of range value for column 'duration' at row 1)
+PASS  collaborative diferente de 0/1 (3819 (HY000) at line 1: Check constraint 'CK_Playlist_collaborative' is violated.)
+PASS  num_edits negativo (1264 (22003) at line 1: Out of range value for column 'num_edits' at row 1)
+PASS  modified_at inválido (1292 (22007) at line 1: Incorrect date value: '2017-02-30' for column 'modified_at' at row 1)
+PASS  modified_at nulo (1048 (23000) at line 1: Column 'modified_at' cannot be null)
+PASS  IDs que diferem só na caixa são distintos
+PASS  excluir faixa usada em playlist (1451 (23000) at line 1: Cannot delete or update a parent row: a foreign key constraint fails (`spotify_mpd`.`Contains`, CONSTRAINT `FK_Contains_Track` FOREIGN KEY (`track_id`) REFERENCES `Track` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE))
+PASS  excluir artista com faixa (1451 (23000) at line 1: Cannot delete or update a parent row: a foreign key constraint fails (`spotify_mpd`.`Track`, CONSTRAINT `FK_Track_Artist` FOREIGN KEY (`artist_id`) REFERENCES `Artist` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE))
+PASS  excluir playlist remove suas ocorrências
+PASS  Contains vazio após excluir a playlist
+
+RESULTADO: todos os testes passaram
+
+Fim: 2026-11-01T18:14:52-03:00
+Código de saída: 0

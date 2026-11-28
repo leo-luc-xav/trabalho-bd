@@ -1,0 +1,17 @@
+[
+  {
+    "caso": "Mesma faixa em outra posição",
+    "obtido": "aceito",
+    "detalhe": ""
+  },
+  {
+    "caso": "Ocorrência idêntica",
+    "obtido": "erro 1062",
+    "detalhe": "Duplicate entry 'spotify:track:0UaMYEvWZi0ZqiDOoHU3YI-0-0' for key 'Contains.PRIMARY'"
+  },
+  {
+    "caso": "Outra faixa na mesma posição",
+    "obtido": "erro 1062",
+    "detalhe": "Duplicate entry '0-0' for key 'Contains.UQ_Contains_Playlist_Position'"
+  }
+]

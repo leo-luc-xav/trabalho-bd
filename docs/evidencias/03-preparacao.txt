@@ -1,0 +1,13 @@
+Início: 2026-11-01T18:14:55-03:00
+$ python3 scripts/02_preparar_dados.py
+Lendo /tmp/bd-conferencia-pk-4ltkk_e7/depois/Grupo9-Parte2/data/dataset.csv...
+Artist       9754 registros -> /tmp/bd-conferencia-pk-4ltkk_e7/depois/Grupo9-Parte2/data/processados/artist.csv
+Album       19261 registros -> /tmp/bd-conferencia-pk-4ltkk_e7/depois/Grupo9-Parte2/data/processados/album.csv
+Playlist     1000 registros -> /tmp/bd-conferencia-pk-4ltkk_e7/depois/Grupo9-Parte2/data/processados/playlist.csv
+Track       34443 registros -> /tmp/bd-conferencia-pk-4ltkk_e7/depois/Grupo9-Parte2/data/processados/track.csv
+Contains    67503 registros -> /tmp/bd-conferencia-pk-4ltkk_e7/depois/Grupo9-Parte2/data/processados/contains.csv
+
+Dados preparados com sucesso.
+
+Fim: 2026-11-01T18:14:56-03:00
+Código de saída: 0

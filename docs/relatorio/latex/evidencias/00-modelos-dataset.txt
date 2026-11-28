@@ -1,0 +1,165 @@
+Conferência dos modelos e do dataset — revisão da chave de Contains
+18 campos; cinco tabelas; quatro FKs.
+PK de Contains: (fk_Track_id, fk_Playlist_id, position) no lógico; (track_id, playlist_id, position) no físico.
+UNIQUE: (fk_Playlist_id, position) no lógico; (playlist_id, position) no físico.
+Os quatro nomes de FK com prefixo fk_ no lógico correspondem aos nomes sem prefixo no físico.
+collaborative: VARCHAR no lógico, BOOLEAN com CHECK 0/1 no físico.
+
+LEVANTAMENTO DO CSV
+{
+  "linhas": 67503,
+  "totais": {
+    "Artist": 9754,
+    "Album": 19261,
+    "Playlist": 1000,
+    "Track": 34443
+  },
+  "campos_vazios": 0,
+  "pares_repetidos": 751,
+  "ocorrencias_extras": 782,
+  "colaborativas": 26,
+  "timestamps_com_horario": 0,
+  "sha256_dataset": "f41f7308630baea710bef39038190e672b1760f0995888762b9709895596de24"
+}
+
+CAMPOS DO ARQUIVO BRMODELO
+[
+  {
+    "tabela": "Album",
+    "campo": "id",
+    "tipo": "VARCHAR",
+    "pk": true,
+    "fk": false
+  },
+  {
+    "tabela": "Album",
+    "campo": "name",
+    "tipo": "VARCHAR",
+    "pk": false,
+    "fk": false
+  },
+  {
+    "tabela": "Artist",
+    "campo": "id",
+    "tipo": "VARCHAR",
+    "pk": true,
+    "fk": false
+  },
+  {
+    "tabela": "Artist",
+    "campo": "name",
+    "tipo": "VARCHAR",
+    "pk": false,
+    "fk": false
+  },
+  {
+    "tabela": "Contains",
+    "campo": "fk_Track_id",
+    "tipo": "VARCHAR",
+    "pk": true,
+    "fk": true
+  },
+  {
+    "tabela": "Contains",
+    "campo": "fk_Playlist_id",
+    "tipo": "INTEGER",
+    "pk": true,
+    "fk": true
+  },
+  {
+    "tabela": "Contains",
+    "campo": "position",
+    "tipo": "INTEGER",
+    "pk": true,
+    "fk": false
+  },
+  {
+    "tabela": "Playlist",
+    "campo": "id",
+    "tipo": "INTEGER",
+    "pk": true,
+    "fk": false
+  },
+  {
+    "tabela": "Playlist",
+    "campo": "name",
+    "tipo": "VARCHAR",
+    "pk": false,
+    "fk": false
+  },
+  {
+    "tabela": "Playlist",
+    "campo": "num_followers",
+    "tipo": "INTEGER",
+    "pk": false,
+    "fk": false
+  },
+  {
+    "tabela": "Playlist",
+    "campo": "collaborative",
+    "tipo": "VARCHAR",
+    "pk": false,
+    "fk": false
+  },
+  {
+    "tabela": "Playlist",
+    "campo": "num_edits",
+    "tipo": "INTEGER",
+    "pk": false,
+    "fk": false
+  },
+  {
+    "tabela": "Playlist",
+    "campo": "modified_at",
+    "tipo": "DATE",
+    "pk": false,
+    "fk": false
+  },
+  {
+    "tabela": "Track",
+    "campo": "id",
+    "tipo": "VARCHAR",
+    "pk": true,
+    "fk": false
+  },
+  {
+    "tabela": "Track",
+    "campo": "name",
+    "tipo": "VARCHAR",
+    "pk": false,
+    "fk": false
+  },
+  {
+    "tabela": "Track",
+    "campo": "duration",
+    "tipo": "INTEGER",
+    "pk": false,
+    "fk": false
+  },
+  {
+    "tabela": "Track",
+    "campo": "fk_Artist_id",
+    "tipo": "VARCHAR",
+    "pk": false,
+    "fk": true
+  },
+  {
+    "tabela": "Track",
+    "campo": "fk_Album_id",
+    "tipo": "VARCHAR",
+    "pk": false,
+    "fk": true
+  }
+]
+
+RESTRIÇÕES DO BRMODELO
+CONSTRAINT	Album	tpPK	ORIGEM=(id)	DESTINO=([])	DELETE=	UPDATE=
+CONSTRAINT	Artist	tpPK	ORIGEM=(id)	DESTINO=([])	DELETE=	UPDATE=
+CONSTRAINT	Contains	tpPK	ORIGEM=(fk_Track_id, fk_Playlist_id, position)	DESTINO=([], [], [])	DELETE=	UPDATE=
+CONSTRAINT	Contains	tpFK	ORIGEM=(id)	DESTINO=(fk_Track_id)	DELETE=RESTRICT	UPDATE=CASCADE
+CONSTRAINT	Contains	tpFK	ORIGEM=(id)	DESTINO=(fk_Playlist_id)	DELETE=CASCADE	UPDATE=CASCADE
+CONSTRAINT	Contains	tpUNIQUE	ORIGEM=(fk_Playlist_id, position)	DESTINO=([], [])	DELETE=	UPDATE=
+CONSTRAINT	Playlist	tpPK	ORIGEM=(id)	DESTINO=([])	DELETE=	UPDATE=
+CONSTRAINT	Track	tpPK	ORIGEM=(id)	DESTINO=([])	DELETE=	UPDATE=
+CONSTRAINT	Track	tpFK	ORIGEM=(id)	DESTINO=(fk_Artist_id)	DELETE=RESTRICT	UPDATE=CASCADE
+CONSTRAINT	Track	tpFK	ORIGEM=(id)	DESTINO=(fk_Album_id)	DELETE=RESTRICT	UPDATE=CASCADE
