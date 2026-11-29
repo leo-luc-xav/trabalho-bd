@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Descubra playlists do Spotify Million Playlist Dataset a partir dos artistas que você escuta.">
+  <title>Sintonia — Descubra playlists</title>
+  <link rel="stylesheet" href="/sintonia.css">
+  <script src="/sintonia.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#buscar"><span class="brand-mark" aria-hidden="true">♫</span> Sintonia</a>
+    <nav aria-label="Navegação principal">
+      <a href="#buscar" data-page="buscar"><span class="search-icon" aria-hidden="true"></span> Buscar</a>
+      <a href="#resultados" data-page="resultados"><span class="list-icon" aria-hidden="true">☰</span> Resultados</a>
+      <a href="#explorar" data-page="explorar"><span aria-hidden="true">◈</span> Explorar</a>
+      <a href="#favoritos" data-page="favoritos"><span aria-hidden="true">♡</span> Favoritos</a>
+    </nav>
+    <footer>Spotify Million Playlist Dataset<br>Banco de Dados I · Grupo 9</footer>
+  </aside>
+
+  <main id="conteudo" tabindex="-1"></main>
+
+  <dialog id="artista-dialog" aria-labelledby="artista-titulo">
+    <header class="dialog-header">
+      <h2 id="artista-titulo"></h2>
+      <form method="dialog"><button class="icon-button" aria-label="Fechar painel">×</button></form>
+    </header>
+    <div id="artista-conteudo"></div>
+  </dialog>
+
+  <template id="busca">
+    <section class="hero">
+      <div>
+        <h1>Encontre a sua<br>próxima <em>playlist.</em></h1>
+        <p>Escolha os artistas que você gosta e descubra playlists que combinam com o seu gosto.</p>
+      </div>
+      <div class="record" aria-hidden="true"><span>♫</span></div>
+    </section>
+
+    <form id="busca-form" class="panel search-panel">
+      <label for="artista-busca">Seus artistas</label>
+      <div class="input-wrap">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="artista-busca" type="search" name="q" placeholder="Digite o nome de um artista" maxlength="255" autocomplete="off" aria-controls="sugestoes">
+      </div>
+      <div id="sugestoes" class="suggestions" aria-label="Sugestões de artistas" hidden></div>
+      <div id="selecionados" class="chips"></div>
+      <div id="busca-sql"></div>
+      <button id="recomendar" class="primary" type="submit">Recomendar playlists</button>
+      <div id="busca-status" class="visually-hidden" role="status"></div>
+    </form>
+
+    <section class="examples">
+      <div>
+        <h2>Experimente uma busca</h2>
+        <p>Adicione uma combinação de artistas para começar.</p>
+      </div>
+      <button id="exemplo" class="secondary" type="button">Rihanna, Drake e The Weeknd</button>
+    </section>
+  </template>
+  <noscript>Ative o JavaScript para usar o Sintonia.</noscript>
+</body>
+</html>

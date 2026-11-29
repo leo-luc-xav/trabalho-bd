@@ -26,6 +26,21 @@ em MySQL. Para executar o fluxo completo, consulte o
 | `.codex/` | Diretório reservado para configuração do Codex, vazio neste ambiente. |
 | `.git/` | Local dos metadados do Git, vazio neste ambiente. |
 
+## Sintonia — Parte 4
+
+| Caminho | Função |
+|---|---|
+| [parte4.md](parte4.md) | Enunciado da implementação web e da entrega acadêmica. |
+| [aplicacao/](aplicacao/) | Interface e servidor local do recomendador de playlists. |
+| [aplicacao/README.md](aplicacao/README.md) | Comandos de execução e roteiro de demonstração das seis consultas. |
+| [ESTADO-ATUAL.md](aplicacao/ESTADO-ATUAL.md) | Funcionalidades, esquema do banco e requisitos para avaliar melhorias no Sintonia. |
+| [Grupo9_Parte3_Overleaf__1_.pdf](aplicacao/Grupo9_Parte3_Overleaf__1_.pdf) | Relatório da Parte 3, com modelos e consultas C1 a C6. |
+| [sintonia.html](aplicacao/sintonia.html) | Documento HTML e estrutura da interface. |
+| [sintonia.css](aplicacao/sintonia.css) | Estilos responsivos e visualizações. |
+| [sintonia.js](aplicacao/sintonia.js) | Navegação, busca e exibição dos dados vindos do servidor. |
+| [servidor.py](aplicacao/servidor.py) | Servidor HTTP local e API de leitura via MySQL. |
+| [consultas.py](aplicacao/consultas.py) | Consultas SQL parametrizadas da Parte 3 e consulta auxiliar de metadados. |
+
 ## Scripts
 
 | Caminho | Função |

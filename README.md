@@ -24,6 +24,14 @@ O [inventário do projeto](INVENTARIO.md) descreve cada arquivo e pasta.
 | Registro consolidado dos testes | [docs/evidencias/integridade-resumo.txt](docs/evidencias/integridade-resumo.txt) |
 | Conferência final | [docs/revisao-final.md](docs/revisao-final.md) |
 
+## Sintonia — Parte 4
+
+O Sintonia recomenda playlists do recorte com compatibilidade percentual,
+filtros e ordenação ajustável. A aplicação também sugere artistas, apresenta
+categorias de exploração, guarda favoritos no navegador e exporta faixas
+em CSV. Consulte o [guia de execução e demonstração](aplicacao/README.md)
+e o [registro das melhorias](aplicacao/MELHORIAS-IMPLEMENTADAS.md).
+
 ## Reconstrução do banco
 
 Pré-requisitos: MySQL 8.0, Python 3.10 ou superior e a dependência de
