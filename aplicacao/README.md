@@ -16,8 +16,10 @@ funcionalidades, o banco e os requisitos da Parte 4.
 
 Você precisa de **Python 3.10 ou superior**, **Bash**, **MySQL 8.0**
 (via Docker ou instalado na máquina) e do arquivo `data/dataset.csv`,
-incluído no projeto. Execute os comandos abaixo na raiz do repositório,
-onde fica `requirements.txt`.
+incluído no projeto. Execute os comandos Python com seu usuário, na raiz
+do repositório, onde fica `requirements.txt`. O comando `sudo -i` abre
+um shell em `/root`, fora do projeto. Se precisar de privilégios para
+usar o Docker, prefixe somente os comandos `docker` com `sudo`.
 
 ### 1. Preparar o Python
 
@@ -29,16 +31,26 @@ python -m pip install -r requirements.txt
 
 ### 2. Iniciar o MySQL e configurar a conexão
 
-**Com Docker.** Na primeira execução, escolha uma senha para o MySQL e
-crie o contêiner:
+Escolha um dos caminhos abaixo e use o mesmo caminho no passo 3.
+No exemplo Docker, o Python se conecta à porta **3307** do computador,
+que o Docker encaminha à porta 3306 do contêiner.
+
+#### Opção A — Docker
+
+Na primeira execução, escolha uma senha para o MySQL. Se o contêiner
+já existe, informe a senha original dele:
 
 ```bash
 export MYSQL_HOST=127.0.0.1 MYSQL_PORT=3307 MYSQL_USER=root
 export MYSQL_DATABASE=spotify_mpd
-read -rsp 'Escolha uma senha para o MySQL: ' MYSQL_PASSWORD
+read -rsp 'Senha do MySQL do contêiner: ' MYSQL_PASSWORD
 echo
 export MYSQL_PASSWORD
+```
 
+Crie o contêiner apenas na primeira execução:
+
+```bash
 docker run -d --name sintonia-mysql \
   -e MYSQL_ROOT_PASSWORD="$MYSQL_PASSWORD" \
   -p 127.0.0.1:3307:3306 mysql:8.0
@@ -51,7 +63,9 @@ estará pronto para o próximo passo:
 docker exec sintonia-mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -h 127.0.0.1 -uroot -N -e "SELECT 1"'
 ```
 
-**Com MySQL 8.0 instalado.** Inicie o serviço e configure a conexão
+#### Opção B — MySQL 8.0 instalado na máquina
+
+Inicie o serviço e configure a conexão
 com um usuário que possa criar e popular `spotify_mpd`:
 
 ```bash
@@ -121,7 +135,7 @@ a senha original e execute o passo 4. Para encerrar o servidor web, use
 |---|---|
 | `No module named 'pymysql'` | Ative `.venv` e instale `requirements.txt` novamente. |
 | `Can't connect to MySQL server` | Confirme que o MySQL está em execução e que a porta é a mesma de `MYSQL_PORT`. No Docker, o exemplo usa 3307. |
-| `Access denied` | Confira `MYSQL_USER` e `MYSQL_PASSWORD`. |
+| `Access denied` | Confira a instância, `MYSQL_USER` e `MYSQL_PASSWORD`. Se criou o contêiner com o mapeamento do exemplo, use a porta 3307 e a senha original dele também na carga em Python. |
 | `Unknown database 'spotify_mpd'` ou busca sem resultados | Confira se selecionou a instância correta e concluiu o passo 3. |
 
 ## Consultas e demonstração
